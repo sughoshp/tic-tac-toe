@@ -1,0 +1,13 @@
+<div class="d-flex justify-content-center align-items-center mt-5">
+    <div *ngIf="!selectedSign" style="grid-template-columns: 1fr 1fr;"
+        class="position-absolute p-5 rounded-3 select d-grid gap-3 online">
+        <button type="button" (click)="selectSign('X')" class="btn btn-outline-info fs-2">X</button>
+        <button type="button" (click)="selectSign('O')" class="btn btn-outline-success fs-2">O</button>
+    </div>
+    <div class="d-flex flex-column" [ngClass]="selectedSign ? 'opaq' : ''">
+        <div class="d-flex" *ngFor="let row of rows; let rowIndex = index">
+            <span class="eachCell" (click)="inputTick((rowIndex*3) +colIndex)"
+                *ngFor="let cell of rows; let colIndex = index">{{cellsValue[(rowIndex*3) +colIndex]}}</span>
+        </div>
+    </div>
+</div>
